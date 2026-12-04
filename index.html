@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vincent Chinedu — SOC &amp; Incident Response Portfolio</title>
+<meta name="description" content="SOC and incident response investigations in Microsoft Defender XDR, Entra ID and Sentinel. Behavioural detection engineering, KQL, and full case write-ups.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2129; --line:#30363d;
+    --text:#c9d1d9; --dim:#8b949e; --blue:#58a6ff; --amber:#d29922; --green:#3fb950;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);margin:0;padding:24px 20px 60px;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+       line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:auto}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h2{font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);
+     margin:44px 0 16px;font-weight:600}
+
+  /* hero */
+  .hero{background:linear-gradient(135deg,#1f242c 0%,#161b22 100%);
+        border:1px solid var(--line);border-radius:12px;padding:36px 32px}
+  .hero h1{color:#fff;margin:0 0 6px;font-size:2rem;letter-spacing:-.5px}
+  .role{color:var(--blue);font-weight:600;margin:0 0 14px}
+  .hero p{margin:0 0 20px;max-width:62ch;color:var(--text)}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .links a{background:#21262d;border:1px solid var(--line);border-radius:6px;
+           padding:7px 14px;font-size:.9rem;font-weight:500;color:var(--text)}
+  .links a:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+
+  /* featured */
+  .feat{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--amber);
+        border-radius:10px;padding:26px 28px}
+  .feat .kicker{color:var(--amber);font-size:.78rem;font-weight:700;letter-spacing:.12em;
+                text-transform:uppercase}
+  .feat h3{margin:8px 0 10px;font-size:1.35rem;color:#fff}
+  .feat p{margin:0 0 16px;color:var(--text)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+  .chip{background:#21262d;border:1px solid var(--line);border-radius:20px;
+        padding:3px 11px;font-size:.76rem;color:var(--dim)}
+  .artifacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .artifacts a{background:var(--panel2);border:1px solid var(--line);border-radius:7px;
+               padding:11px 13px;font-size:.87rem;display:block}
+  .artifacts a:hover{border-color:var(--blue);text-decoration:none}
+  .artifacts span{display:block;color:var(--dim);font-size:.76rem;margin-top:2px}
+
+  /* method */
+  .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .m{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:18px 20px}
+  .m h4{margin:0 0 7px;font-size:.97rem;color:#fff}
+  .m p{margin:0;font-size:.88rem;color:var(--dim)}
+
+  /* cases */
+  .cases{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+         padding:6px 22px}
+  .c{display:flex;justify-content:space-between;align-items:center;gap:14px;
+     padding:13px 0;border-bottom:1px solid var(--line)}
+  .c:last-child{border-bottom:none}
+  .c .t{font-weight:600}
+  .c .num{color:var(--dim);font-variant-numeric:tabular-nums;margin-right:9px;font-weight:400}
+  .tag{background:#21262d;color:var(--dim);border-radius:20px;padding:3px 11px;
+       font-size:.75rem;white-space:nowrap}
+  .tag.live{background:rgba(210,153,34,.14);color:var(--amber)}
+
+  footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);
+         color:var(--dim);font-size:.85rem}
+  @media(max-width:600px){
+    .hero{padding:26px 22px}.hero h1{font-size:1.6rem}
+    .c{flex-direction:column;align-items:flex-start;gap:6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Vincent Chinedu</h1>
+    <p class="role">SOC &amp; Incident Response · Detection Engineering · Microsoft Defender XDR</p>
+    <p>I run attacks against a lab tenant I own, then investigate them the way a managed SOC
+       would: triage against SLA, decompose the alert before trusting it, corroborate the verdict
+       from an independent source, scope before containing — and publish the whole case, including
+       what the telemetry could not tell me.</p>
+    <div class="links">
+      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio">Case files →</a>
+      <a href="https://www.linkedin.com/in/REPLACE">LinkedIn</a>
+      <a href="https://youtube.com/channel/UCYq_DyJ-WsHirb5KJTS2Cyg">YouTube</a>
+      <a href="mailto:chingyvincent@gmail.com">Email</a>
+    </div>
+  </div>
+
+  <h2>Current case</h2>
+  <div class="feat">
+    <div class="kicker">Sprint 01 · In progress</div>
+    <h3>Case 15 — Entra ID MFA Fatigue &amp; Account Takeover</h3>
+    <p>A privileged identity taken over with a stolen password and a prompt flood, in a cloud-only
+       tenant. The detection is behavioural — a burst of unsatisfied MFA challenges, then a success
+       from a source that identity has never used — so it catches the next attacker on different
+       infrastructure. Identity Protection never scored the sign-in, so the case documents the
+       telemetry gap rather than claiming a verdict the evidence did not support.</p>
+    <div class="chips">
+      <span class="chip">T1621 · MFA Request Generation</span>
+      <span class="chip">T1078.004 · Valid Accounts: Cloud</span>
+      <span class="chip">T1656 · Impersonation</span>
+      <span class="chip">Defender XDR</span>
+      <span class="chip">Entra ID</span>
+      <span class="chip">KQL</span>
+    </div>
+    <div class="artifacts">
+      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-15-Entra-MFA-Fatigue-and-Account-Takeover">Case file<span>Scenario, telemetry, ATT&amp;CK</span></a>
+      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-15-Entra-MFA-Fatigue-and-Account-Takeover/detections">Detection rules<span>DR-01 · DR-02 · DR-03</span></a>
+      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/01-Investigations/Case-15-Entra-MFA-Fatigue-and-Account-Takeover/runbook.md">Runbook<span>Triage, pivots, containment</span></a>
+      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/01-Investigations/Case-15-Entra-MFA-Fatigue-and-Account-Takeover/report.md">Incident report<span>Full technical timeline</span></a>
+    </div>
+  </div>
+
+  <h2>How I work</h2>
+  <div class="method">
+    <div class="m">
+      <h4>Behaviour, not indicators</h4>
+      <p>No attacker IP, hostname or location in rule logic. "Suspicious" is defined against each
+         user's own baseline and the sequence of outcomes.</p>
+    </div>
+    <div class="m">
+      <h4>Decompose before acting</h4>
+      <p>An aggregate hides its own shape. A single count of 22 was two sources running two
+         different techniques against one identity.</p>
+    </div>
+    <div class="m">
+      <h4>Every rule has an evasion surface</h4>
+      <p>Table, window, filter list, aggregation function, group-by key, threshold. Each rule is
+         reviewed against all six, with companion rules scoped to the gaps.</p>
+    </div>
+    <div class="m">
+      <h4>Report the gap, not a guess</h4>
+      <p>"No telemetry was collected" and "no evidence was found" are different findings. Only one
+         of them is defensible.</p>
+    </div>
+  </div>
+
+  <h2>Investigations</h2>
+  <div class="cases">
+    <div class="c"><div><span class="num">15</span><span class="t">Entra ID MFA Fatigue &amp; Account Takeover</span></div><span class="tag live">In progress</span></div>
+    <div class="c"><div><span class="num">14</span><span class="t">Active Directory Compromise</span></div><span class="tag">Defender XDR</span></div>
+    <div class="c"><div><span class="num">13</span><span class="t">Web Server Breach Analysis</span></div><span class="tag">Log analysis</span></div>
+    <div class="c"><div><span class="num">12</span><span class="t">AWS CloudTrail Breach</span></div><span class="tag">Cloud forensics</span></div>
+    <div class="c"><div><span class="num">11</span><span class="t">Cloud Forensics — GCP</span></div><span class="tag">Cloud forensics</span></div>
+    <div class="c"><div><span class="num">10</span><span class="t">Memory Dump Exploitation</span></div><span class="tag">Memory forensics</span></div>
+    <div class="c"><div><span class="num">09</span><span class="t">File Server Compromise</span></div><span class="tag">Endpoint</span></div>
+    <div class="c"><div><span class="num">08</span><span class="t">Web Traffic Analysis</span></div><span class="tag">Network</span></div>
+    <div class="c"><div><span class="num">07</span><span class="t">Web Server Breach</span></div><span class="tag">Log analysis</span></div>
+    <div class="c"><div><span class="num">06</span><span class="t">Webserver Compromise</span></div><span class="tag">Endpoint</span></div>
+    <div class="c"><div><span class="num">05</span><span class="t">Malware Execution</span></div><span class="tag">Malware analysis</span></div>
+    <div class="c"><div><span class="num">04</span><span class="t">LLMNR / NBT-NS Poisoning</span></div><span class="tag">Network</span></div>
+    <div class="c"><div><span class="num">03</span><span class="t">LFI Exploitation</span></div><span class="tag">Web</span></div>
+    <div class="c"><div><span class="num">02</span><span class="t">Lateral Movement — PsExec</span></div><span class="tag">Endpoint</span></div>
+    <div class="c"><div><span class="num">01</span><span class="t">Linux Email Compromise</span></div><span class="tag">Defender XDR</span></div>
+  </div>
+
+  <h2>Also in the repo</h2>
+  <div class="cases">
+    <div class="c"><div><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/LESSONS-LEARNED.md">Lessons learned &amp; lab SOPs</a></div><span class="tag">Living document</span></div>
+    <div class="c"><div><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio">Detection rule library</a></div><span class="tag">KQL</span></div>
+  </div>
+
+  <footer>
+    All work is carried out in isolated lab tenants and virtual machines that I own. No production
+    systems, real users or third-party data are involved. Indicators published in case files are
+    time-bound to the window in which they were observed — cloud addresses are rented and recycled,
+    so they should not be treated as standing blocklist entries.
+  </footer>
+
+</div>
+</body>
+</html>

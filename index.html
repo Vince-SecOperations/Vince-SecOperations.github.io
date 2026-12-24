@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vincent Chinedu — SOC &amp; Incident Response Portfolio</title>
+<title>Vincent Chinedu | SOC &amp; Incident Response Portfolio</title>
 <meta name="description" content="SOC and incident response investigations in Microsoft Defender XDR, Entra ID and Sentinel. Behavioural detection engineering, KQL, and full case write-ups.">
 <style>
   :root{
@@ -81,10 +81,12 @@
     <p class="role">SOC &amp; Incident Response · Detection Engineering · Microsoft Defender XDR</p>
     <p>I run attacks against a lab tenant I own, then investigate them the way a managed SOC
        would: triage against SLA, decompose the alert before trusting it, corroborate the verdict
-       from an independent source, scope before containing — and publish the whole case, including
-       what the telemetry could not tell me.</p>
+       from an independent source, scope before containing. Since Case 17, every lab action also runs under an approved change,
+       the way it would in production. I publish the whole case, including what the telemetry could
+       not tell me.</p>
     <div class="links">
       <a href="https://github.com/Vince-SecOperations/SOC-Portfolio">Case files →</a>
+      <a href="https://github.com/Vince-SecOperations/secops-governance">Governance →</a>
       <a href="https://www.linkedin.com/in/REPLACE">LinkedIn</a>
       <a href="https://youtube.com/channel/UCYq_DyJ-WsHirb5KJTS2Cyg">YouTube</a>
       <a href="mailto:chingyvincent@gmail.com">Email</a>
@@ -93,27 +95,28 @@
 
   <h2>Current case</h2>
   <div class="feat">
-    <div class="kicker">Sprint 01 · In progress</div>
-    <h3>Case 15 — Entra ID MFA Fatigue &amp; Account Takeover</h3>
-    <p>A privileged identity taken over with a stolen password and a prompt flood, in a cloud-only
-       tenant. The detection is behavioural — a burst of unsatisfied MFA challenges, then a success
-       from a source that identity has never used — so it catches the next attacker on different
-       infrastructure. Identity Protection never scored the sign-in, so the case documents the
-       telemetry gap rather than claiming a verdict the evidence did not support.</p>
+    <div class="kicker">Current case · In progress</div>
+    <h3>Case 17: Detection-as-Code for Cloud Control-Plane Takeover</h3>
+    <p>Groups such as Storm-0501 and Storm-2949 now take over Azure estates without malware: a
+       privileged identity grants itself Owner, then uses built-in admin features to reach data and
+       delete backups. This case turns that reporting into tested detections on the control plane
+       (privileged role grants, Run Command, VMAccess), written as code and shipped through pull
+       requests. Every test runs under an approved change, so the case also shows how a SOC tells an
+       approved grant from an attacker's.</p>
     <div class="chips">
-      <span class="chip">T1621 · MFA Request Generation</span>
-      <span class="chip">T1078.004 · Valid Accounts: Cloud</span>
-      <span class="chip">T1656 · Impersonation</span>
-      <span class="chip">Defender XDR</span>
-      <span class="chip">Entra ID</span>
+      <span class="chip">T1098.003 · Additional Cloud Roles</span>
+      <span class="chip">T1651 · Cloud Administration Command</span>
+      <span class="chip">Microsoft Sentinel</span>
+      <span class="chip">AzureActivity · AuditLogs</span>
       <span class="chip">KQL</span>
+      <span class="chip">Change management</span>
     </div>
     <div class="artifacts">
-      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-15-Entra-MFA-Fatigue-and-Password-Spray">Case file<span>Scenario, telemetry, ATT&amp;CK</span></a>
-      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-15-Entra-MFA-Fatigue-and-Password-Spray/detections">Detection rules<span>DR-01 · DR-02 · DR-03</span></a>
-      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/01-Investigations/Case-15-Entra-MFA-Fatigue-and-Password-Spray/runbook.md">Runbook<span>Triage, pivots, containment</span></a>
-      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/01-Investigations/Case-15-Entra-MFA-Fatigue-and-Password-Spray/report.md">Incident report<span>Full technical timeline</span></a>
-      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/01-Investigations/Case-15-Entra-MFA-Fatigue-and-Password-Spray/detections/DR-02-evasion-analysis.md">Evasion analysis<span>How DR-02 breaks, and the companions</span></a>
+      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-17-Detection-as-Code-Cloud-Control-Plane-Takeover">Case file<span>Scope, rule status</span></a>
+      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/01-Investigations/Case-17-Detection-as-Code-Cloud-Control-Plane-Takeover/intel/brief.md">Intel brief<span>Why these rules, PIR-1 to PIR-4</span></a>
+      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-17-Detection-as-Code-Cloud-Control-Plane-Takeover/detections">Detection rules<span>R1 · R2 · R3 · R4</span></a>
+      <a href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/01-Investigations/Case-17-Detection-as-Code-Cloud-Control-Plane-Takeover/hunts/grant-then-remove.kql">Hunt<span>Grant, then remove within 4 hours</span></a>
+      <a href="https://github.com/Vince-SecOperations/secops-governance/issues">Change register<span>RFCs, approvals, reviews</span></a>
     </div>
   </div>
 
@@ -139,40 +142,49 @@
       <p>"No telemetry was collected" and "no evidence was found" are different findings. Only one
          of them is defensible.</p>
     </div>
+    <div class="m">
+      <h4>Change-controlled, like production</h4>
+      <p>Each test has a change ticket, a risk score, a window and a review. Alerts my own tests
+         raise are closed against the change, never silenced.</p>
+    </div>
   </div>
 
   <h2>Investigations</h2>
   <div class="cases">
-    <div class="c"><div><span class="num">15</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-15-Entra-MFA-Fatigue-and-Password-Spray">Entra ID MFA Fatigue &amp; Password Spray</a></div><span class="tag live">In progress</span></div>
-    <div class="c"><div><span class="num">14</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-14-Active-Directory-Compromise">Active Directory Compromise</a></div><span class="tag">Defender XDR</span></div>  <!-- VERIFY folder name -->
-    <div class="c"><div><span class="num">13</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-13-Web-Server-Breach-And-Attack-Lifecycle-Analysis">Web Server Breach Analysis</a></div><span class="tag">Log analysis</span></div>  <!-- VERIFY folder name -->
+    <div class="c"><div><span class="num">17</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-17-Detection-as-Code-Cloud-Control-Plane-Takeover">Detection-as-Code: Cloud Control-Plane Takeover</a></div><span class="tag live">In progress</span></div>
+    <div class="c"><div><span class="num">16</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-16-Identity-Led-Cloud-Data-Extortion">Identity-Led Cloud Data Extortion</a></div><span class="tag">Detection engineering</span></div>
+    <div class="c"><div><span class="num">15</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-15-Entra-MFA-Fatigue-and-Password-Spray">Entra ID MFA Fatigue &amp; Password Spray</a></div><span class="tag">Entra ID</span></div>
+    <div class="c"><div><span class="num">14</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-14-Active-Directory-Compromise">Active Directory Compromise</a></div><span class="tag">Defender XDR</span></div>
+    <div class="c"><div><span class="num">13</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-13-Web-Server-Breach-And-Attack-Lifecycle-Analysis">Web Server Breach Analysis</a></div><span class="tag">Log analysis</span></div>
     <div class="c"><div><span class="num">12</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-12-AWS-CloudTrail-Breach">AWS CloudTrail Breach</a></div><span class="tag">Cloud forensics</span></div>
-    <div class="c"><div><span class="num">11</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-11-Cloud-Forensics-GCP-Credential-Breach">Cloud Forensics — GCP</a></div><span class="tag">Cloud forensics</span></div>  <!-- VERIFY folder name -->
-    <div class="c"><div><span class="num">10</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-10-Memory-Dump-Exploitation">Memory Dump Exploitation</a></div><span class="tag">Memory forensics</span></div>  <!-- VERIFY folder name -->
-    <div class="c"><div><span class="num">09</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-09-File-Server-Compromise-Memory-Investigation">File Server Compromise</a></div><span class="tag">Endpoint</span></div>  <!-- VERIFY folder name -->
+    <div class="c"><div><span class="num">11</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-11-Cloud-Forensics-GCP-Credential-Breach">Cloud Forensics: GCP</a></div><span class="tag">Cloud forensics</span></div>
+    <div class="c"><div><span class="num">10</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-10-Memory-Dump-Exploitation">Memory Dump Exploitation</a></div><span class="tag">Memory forensics</span></div>
+    <div class="c"><div><span class="num">09</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-09-File-Server-Compromise-Memory-Investigation">File Server Compromise</a></div><span class="tag">Endpoint</span></div>
     <div class="c"><div><span class="num">08</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-08-Web-Traffic-Analysis">Web Traffic Analysis</a></div><span class="tag">Network</span></div>
-    <div class="c"><div><span class="num">07</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-07-Web-Server-Breach-and-Attack-Lifecycle-Analysis">Web Server Breach</a></div><span class="tag">Log analysis</span></div>  <!-- VERIFY folder name -->
+    <div class="c"><div><span class="num">07</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-07-Web-Server-Breach-and-Attack-Lifecycle-Analysis">Web Server Breach</a></div><span class="tag">Log analysis</span></div>
     <div class="c"><div><span class="num">06</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-06-Webserver-Compromise">Webserver Compromise</a></div><span class="tag">Endpoint</span></div>
     <div class="c"><div><span class="num">05</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-05-Malware-Execution ">Malware Execution</a></div><span class="tag">Malware analysis</span></div>
     <div class="c"><div><span class="num">04</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-04-LLMNR-NBNS-Poisoning">LLMNR / NBT-NS Poisoning</a></div><span class="tag">Network</span></div>
-    <div class="c"><div><span class="num">03</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-03-LFI-Exploitation-Leading-To-Data-Exfiltration-Preparation">LFI Exploitation → Data Exfiltration</a></div><span class="tag">Web</span></div>  <!-- VERIFY folder name -->
-    <div class="c"><div><span class="num">02</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-02-Lateral-Movement-PsExec">Lateral Movement — PsExec</a></div><span class="tag">Endpoint</span></div>
+    <div class="c"><div><span class="num">03</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-03-LFI-Exploitation-Leading-To-Data-Exfiltration-Preparation">LFI Exploitation → Data Exfiltration</a></div><span class="tag">Web</span></div>
+    <div class="c"><div><span class="num">02</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-02-Lateral-Movement-PsExec">Lateral Movement with PsExec</a></div><span class="tag">Endpoint</span></div>
     <div class="c"><div><span class="num">01</span><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations/Case-01-Linux-Email-Compromise">Linux Email Compromise</a></div><span class="tag">Defender XDR</span></div>
     <div class="c"><div><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/tree/main/01-Investigations">Browse all case files →</a></div><span class="tag">GitHub</span></div>
   </div>
 
   <h2>Procedures &amp; reference</h2>
   <div class="cases">
-    <div class="c"><div><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/00-Lab-Setup-and-SOPs/SOP-001-Alert-and-Incident-Triage.md">SOP-001 — Alert &amp; incident triage</a></div><span class="tag">Procedure</span></div>
-    <div class="c"><div><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/00-Lab-Setup-and-SOPs/SOP-002-Containment.md">SOP-002 — Containment</a></div><span class="tag">Procedure</span></div>
-    <div class="c"><div><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/00-Lab-Setup-and-SOPs/SOP-003-Eradication-Remediation-and-Recovery.md">SOP-003 — Eradication, remediation &amp; recovery</a></div><span class="tag">Procedure</span></div>
+    <div class="c"><div><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/00-Lab-Setup-and-SOPs/SOP-001-Alert-and-Incident-Triage.md">SOP-001: Alert &amp; incident triage</a></div><span class="tag">Procedure</span></div>
+    <div class="c"><div><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/00-Lab-Setup-and-SOPs/SOP-002-Containment.md">SOP-002: Containment</a></div><span class="tag">Procedure</span></div>
+    <div class="c"><div><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/00-Lab-Setup-and-SOPs/SOP-003-Eradication-Remediation-and-Recovery.md">SOP-003: Eradication, remediation &amp; recovery</a></div><span class="tag">Procedure</span></div>
     <div class="c"><div><a class="t" href="https://github.com/Vince-SecOperations/SOC-Portfolio/blob/main/00-Lab-Setup-and-SOPs/LESSONS-LEARNED.md">Lessons learned &amp; lab standards</a></div><span class="tag">Living document</span></div>
+    <div class="c"><div><a class="t" href="https://github.com/Vince-SecOperations/secops-governance">Governance: policy, standards &amp; change procedure</a></div><span class="tag">Governance</span></div>
+    <div class="c"><div><a class="t" href="https://github.com/Vince-SecOperations/secops-governance/issues">Change register</a></div><span class="tag">Change management</span></div>
   </div>
 
   <footer>
     All work is carried out in isolated lab tenants and virtual machines that I own. No production
     systems, real users or third-party data are involved. Indicators published in case files are
-    time-bound to the window in which they were observed — cloud addresses are rented and recycled,
+    time-bound to the window in which they were observed. Cloud addresses are rented and recycled,
     so they should not be treated as standing blocklist entries.
   </footer>
 
